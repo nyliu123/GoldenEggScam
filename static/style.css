@@ -1,0 +1,226 @@
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  #startOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    border-radius: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(circle at 50% 30%, #3d1a00 0%, #120800 80%);
+  }
+
+  #startOverlay.show ~ .game-shell {
+    filter: blur(6px);
+    pointer-events: none;
+  }
+
+  .game-shell {
+    min-height: 560px;
+    background: linear-gradient(160deg, #1a0a00 0%, #3d1a00 40%, #1a0800 100%);
+    border-radius: var(--border-radius-lg);
+    padding: 32px 24px;
+    position: relative;
+    overflow: hidden;
+    font-family: Georgia, serif;
+  }
+
+  .game-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,180,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+  .spark {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation: sparkFloat 3s ease-in infinite;
+  }
+
+  @keyframes sparkFloat {
+    0% { opacity: 0; transform: translateY(0) scale(1); }
+    20% { opacity: 0.8; }
+    100% { opacity: 0; transform: translateY(-180px) scale(0.3); }
+  }
+
+  .title-area { text-align: center; margin-bottom: 24px; }
+
+  .title-main {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255,180,0,0.6), 0 2px 4px rgba(0,0,0,0.8);
+    letter-spacing: 4px;
+    display: block;
+  }
+
+  .title-sub { font-size: 12px; color: rgba(255,200,80,0.5); letter-spacing: 2px; margin-top: 4px; }
+
+  .chance-bar { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 28px; }
+  .chance-label { font-size: 13px; color: rgba(255,200,100,0.7); letter-spacing: 1px; }
+  .chance-pips { display: flex; gap: 6px; }
+
+  .pip {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: rgba(255,180,0,0.2);
+    border: 1.5px solid rgba(255,180,0,0.4);
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .pip.active { background: #ffd700; border-color: #ffd700; box-shadow: 0 0 8px #ffd700; }
+  .pip.used { background: rgba(80,30,0,0.5); border-color: rgba(100,40,0,0.4); }
+
+  .egg-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
+    gap: var(--gap, 16px);
+    max-width: var(--egg-size, 340);
+    margin: 0 auto 28px;
+  }
+
+  .egg-cell { aspect-ratio: 1; position: relative; }
+
+  /* Key fix: remove all button chrome and set bg to transparent */
+  .egg-btn {
+    width: 100%; height: 100%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    display: block;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    /* Prevent any highlight on mobile tap too */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .egg-btn:disabled { cursor: default; }
+
+  /* Hover effect on the SVG directly, not the button box */
+  .egg-btn:not(:disabled):hover .egg-svg-wrap {
+    transform: scale(1.08) translateY(-3px);
+  }
+  .egg-btn:not(:disabled):active .egg-svg-wrap {
+    transform: scale(0.95);
+  }
+
+  .egg-svg-wrap {
+    width: 100%; height: 100%;
+    display: block;
+    transition: transform 0.15s ease;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.55));
+  }
+
+  .egg-svg-wrap svg { width: 100%; height: 100%; display: block; }
+
+  .egg-shine { animation: shineWave 2.5s ease-in-out infinite; }
+  @keyframes shineWave {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .hammer-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; opacity: 0; pointer-events: none;
+    animation: hammerDrop 0.38s cubic-bezier(0.36,0.07,0.19,0.97) forwards;
+  }
+  @keyframes hammerDrop {
+    0%   { opacity:1; transform: rotate(-30deg) scale(1.3) translateY(-20px); }
+    50%  { opacity:1; transform: rotate(5deg) scale(0.9) translateY(4px); }
+    80%  { opacity:0.8; transform: rotate(0deg) scale(1) translateY(0); }
+    100% { opacity:0; transform: scale(0.8); }
+  }
+
+  .crack-animate { animation: crackAppear 0.3s 0.18s ease-out both; }
+  @keyframes crackAppear {
+    from { opacity:0; transform: scale(0.7); }
+    to   { opacity:1; transform: scale(1); }
+  }
+
+  .prize-reveal { animation: prizeReveal 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+  @keyframes prizeReveal {
+    0%   { transform: scale(0) rotate(-20deg); opacity:0; }
+    60%  { transform: scale(1.2) rotate(5deg); opacity:1; }
+    100% { transform: scale(1) rotate(0deg); opacity:1; }
+  }
+
+  .shake { animation: shakeEgg 0.4s ease; }
+  @keyframes shakeEgg {
+    0%,100% { transform: translateX(0); }
+    15% { transform: translateX(-6px) rotate(-4deg); }
+    30% { transform: translateX(6px) rotate(4deg); }
+    45% { transform: translateX(-5px) rotate(-3deg); }
+    60% { transform: translateX(5px) rotate(3deg); }
+    75% { transform: translateX(-3px) rotate(-2deg); }
+    90% { transform: translateX(2px) rotate(1deg); }
+  }
+
+  .result-msg { text-align: center; font-size: 14px; color: rgba(255, 255, 255, 0.9); letter-spacing: 2px; min-height: 24px; }
+
+  /* Overlay: solid dark background, high z-index */
+  .overlay {
+    position: absolute; inset: 0;
+    border-radius: var(--border-radius-lg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: none !important;
+    z-index: 20;
+    /* Fully opaque dark brown — no transparency so buttons are never obscured */
+    background: #120800;
+  }
+  .overlay.show { opacity: 1; pointer-events: all; }
+
+  .overlay-icon { font-size: 40px; margin-bottom: 14px; }
+
+  .overlay-title {
+    font-size: 22px; color: #ffd700; letter-spacing: 4px; margin-bottom: 8px;
+    text-shadow: 0 0 20px rgba(255,180,0,0.7);
+    animation: pulseGold 1.8s ease-in-out infinite;
+  }
+  @keyframes pulseGold {
+    0%,100% { text-shadow: 0 0 16px rgba(255,180,0,0.5); }
+    50% { text-shadow: 0 0 28px rgba(255,180,0,1); }
+  }
+
+  .overlay-sub { font-size: 13px; color: rgba(255, 255, 255, 0.9); letter-spacing: 1px; margin-bottom: 36px; }
+
+  .overlay-btns { display: flex; gap: 14px; }
+
+  /* Both buttons: solid fills for guaranteed visibility */
+  .overlay-btn {
+    padding: 11px 30px;
+    border-radius: 22px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .overlay-btn.primary {
+    background: #ffd700;
+    border: none;
+    color: #3d1600;
+    box-shadow: 0 2px 16px rgba(255,180,0,0.5);
+  }
+  .overlay-btn.primary:hover { transform: scale(1.05); box-shadow: 0 4px 24px rgba(255,180,0,0.7); }
+
+  .overlay-btn.secondary {
+    background: #3a1a00;
+    border: 2px solid #a06010;
+    color: #ffc040;
+  }
+  .overlay-btn.secondary:hover { transform: scale(1.05); background: #4a2200; border-color: #ffd700; color: #ffd700; }

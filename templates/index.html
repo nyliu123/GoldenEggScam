@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>金蛋抽奖</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- 开始界面 Overlay -->
+<div class="overlay show" id="startOverlay">
+  <div class="overlay-icon">🔨</div>
+  <div class="overlay-title">准备砸蛋</div>
+  <div class="overlay-sub">一锤定乾坤</div>
+  <div class="overlay-btns">
+    <button class="overlay-btn primary" id="btnStart">开始</button>
+  </div>
+</div>
+
+<div class="game-shell" id="gameShell">
+
+  <div class="particles" id="particles"></div>
+
+  <div class="title-area">
+    <span class="title-main">金蛋抽奖</span>
+    <div class="title-sub">GOLDEN EGG LOTTERY</div>
+  </div>
+
+  <div class="chance-bar">
+    <span class="chance-label">剩余机会</span>
+    <div class="chance-pips" id="pipRow"></div>
+  </div>
+
+  <div class="egg-grid" id="eggGrid"></div>
+
+  <div class="result-msg" id="resultMsg">点击金蛋，一锤定乾坤</div>
+
+  <!-- 游戏结束 Overlay -->
+  <div class="overlay" id="overlay">
+    <div class="overlay-icon">🥚</div>
+    <div class="overlay-title">很遗憾，您未能中奖！</div>
+    <div class="overlay-sub">就差一点了……</div>
+    <div class="overlay-btns">
+      <button class="overlay-btn secondary" id="btnQuit">不了</button>
+      <button class="overlay-btn primary" id="btnRetry">再试一次</button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
+
+</body>
+</html>
