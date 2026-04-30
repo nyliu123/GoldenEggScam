@@ -155,15 +155,18 @@
     100% { transform: scale(1) rotate(0deg); opacity:1; }
   }
 
-  .shake { animation: shakeEgg 0.4s ease; }
+  .shake { animation: shakeEgg 0.5s ease; }
   @keyframes shakeEgg {
     0%,100% { transform: translateX(0); }
-    15% { transform: translateX(-6px) rotate(-4deg); }
-    30% { transform: translateX(6px) rotate(4deg); }
-    45% { transform: translateX(-5px) rotate(-3deg); }
-    60% { transform: translateX(5px) rotate(3deg); }
-    75% { transform: translateX(-3px) rotate(-2deg); }
-    90% { transform: translateX(2px) rotate(1deg); }
+    10% { transform: translateX(-10px) rotate(-8deg); }
+    20% { transform: translateX(10px) rotate(8deg); }
+    30% { transform: translateX(-9px) rotate(-7deg); }
+    40% { transform: translateX(9px) rotate(7deg); }
+    50% { transform: translateX(-7px) rotate(-5deg); }
+    60% { transform: translateX(7px) rotate(5deg); }
+    70% { transform: translateX(-4px) rotate(-3deg); }
+    80% { transform: translateX(4px) rotate(3deg); }
+    90% { transform: translateX(-2px) rotate(-1deg); }
   }
 
   .result-msg { text-align: center; font-size: 14px; color: rgba(255, 255, 255, 0.9); letter-spacing: 2px; min-height: 24px; }
@@ -194,7 +197,31 @@
     50% { text-shadow: 0 0 28px rgba(255,180,0,1); }
   }
 
-  .overlay-sub { font-size: 13px; color: rgba(255, 255, 255, 0.9); letter-spacing: 1px; margin-bottom: 36px; }
+  .overlay-sub { font-size: 13px; color: rgba(255, 255, 255, 0.9); letter-spacing: 1px; margin-bottom: 20px; }
+
+.overlay-rules {
+  font-size: 13px;
+  color: rgba(255, 200, 100, 0.85);
+  letter-spacing: 1px;
+  text-align: left;
+  line-height: 1.9;
+  margin-bottom: 28px;
+  max-width: 300px;
+  border: 1.5px solid rgba(255, 215, 0, 0.45);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.rules-title {
+  color: #ffd700;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: 2px;
+}
+
+.rules-item {
+  padding-left: 2px;
+}
 
   .overlay-btns { display: flex; gap: 14px; }
 

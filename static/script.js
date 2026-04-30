@@ -147,13 +147,17 @@ function revealAll() {
       if (state[r][c] === 0) {
         btn.innerHTML = prizeHTML;
         burstConfetti(cell);
+        setTimeout(() => {
+          cell.classList.add('shake');
+          setTimeout(() => cell.classList.remove('shake'), 500);
+        }, 800);
       } else {
         btn.innerHTML = nullHTML;
       }
     }
   }
 
-  setTimeout(() => document.getElementById('overlay').classList.add('show'), 900);
+  setTimeout(() => document.getElementById('overlay').classList.add('show'), 1600);
 }
 
 function spawnParticles() {
@@ -209,4 +213,11 @@ Promise.all([
   loadConfig(),
   loadAssets()
 ]).then(() => {
+  document.getElementById('overlayRules').innerHTML =
+    `<div class="rules-title">游戏规则：</div>` +
+    `<div class="rules-item">1. 您将会面对一个 ${W}X${H} 的网络；</div>` +
+    `<div class="rules-item">2. 每个网格中都放置一枚金蛋，共 ${W * H} 个；</div>` +
+    `<div class="rules-item">3. 其中有 ${PRIZE} 个金蛋里藏有奖品；</div>` +
+    `<div class="rules-item">4. 您共有 ${MAX_CHANCE} 次砸蛋机会；</div>` +
+    `<div class="rules-item">5. 砸到奖品即可于3日内兑换。</div>`;
 });

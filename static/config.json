@@ -3,7 +3,7 @@
     "PORT": 8000,
     "W": 3,
     "H": 3,
-    "PRIZE": 2,
+    "PRIZE": 4,
     "GAP": 20,
     "EGG_SIZE": 680
 }

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>金蛋抽奖</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔨</text></svg>">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -12,6 +13,7 @@
   <div class="overlay-icon">🔨</div>
   <div class="overlay-title">准备砸蛋</div>
   <div class="overlay-sub">一锤定乾坤</div>
+  <div class="overlay-rules" id="overlayRules"></div>
   <div class="overlay-btns">
     <button class="overlay-btn primary" id="btnStart">开始</button>
   </div>
