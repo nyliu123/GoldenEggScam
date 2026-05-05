@@ -72,8 +72,8 @@ Windows 下可直接双击 `applauncher.bat`。
 
 ```
 SmashGoldEggsScam/
-├── LICENSE                 # MIT开源协议
-├── README.md               # 此README
+├── LICENSE                 # MIT 开源协议
+├── README.md               # 此 README
 ├── app.py                  # Flask 后端
 ├── applauncher.bat         # Windows 一键启动
 ├── requirements.txt
