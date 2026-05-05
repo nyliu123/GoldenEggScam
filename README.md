@@ -71,7 +71,9 @@ Windows 下可直接双击 `applauncher.bat`。
 ## 项目结构
 
 ```
-golden_egg/
+SmashGoldEggsScam/
+├── LICENSE                 # MIT开源协议
+├── README.md               # 此README
 ├── app.py                  # Flask 后端
 ├── applauncher.bat         # Windows 一键启动
 ├── requirements.txt
